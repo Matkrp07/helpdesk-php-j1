@@ -25,10 +25,14 @@ $tickets = [
 // Création des commentaires
 $comment1 = new Comment(1, "J'ai essayé de redémarrer le PC, sans succès.", $user);
 $comment2 = new Comment(2, "Le problème semble venir de l'alimentation.", $user);
+$comment3 = new Comment(3, "J'ai essayé de redémarrer le PC.", $user);
+$comment4 = new Comment(4, "J'ai essayé de redémarrer le PC, ça ne marche pas", $user);
 
 // Ajout des commentaires au premier ticket
 $tickets[0]->addComment($comment1);
-$tickets[0]->addComment($comment2);
+$tickets[1]->addComment($comment2);
+$tickets[2]->addComment($comment3);
+$tickets[3]->addComment($comment4);
 
 // Affichage des commentaires
 foreach ($tickets[0]->getComments() as $comment) {
@@ -67,14 +71,29 @@ $technician = new Technician(
     'Réseau'
 );
 
+$technician2 = new Technician(
+    2,
+    'Matz',
+    'mike',
+    'matzmike@gmail.com',
+    'Réseau'
+);
+
 // Affectation au ticket
 $tickets[0]->assignTo($technician);
+$tickets[1]->assignTo($technician2);
+$tickets[2]->assignTo($technician2);
 
-// Affichage du ticket
-$tickets[0]->display();
+echo "--- Après affectation des techniciens ---" . PHP_EOL;
 
-// Retirer l'affectation
+foreach ($tickets as $ticket) {
+    $ticket->display();
+}
+
 $tickets[0]->unassign();
 
-// Affichage après désaffectation
-$tickets[0]->display();
+echo "--- Après désaffectation ---" . PHP_EOL;
+
+foreach ($tickets as $ticket) {
+    $ticket->display();
+}
