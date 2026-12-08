@@ -10,6 +10,8 @@ echo "=== bienvenue dans le projet HelpDesk ===" . PHP_EOL . PHP_EOL;
 
 //crée utilisateur
 $user = new User(1, 'Martin', 'Sophie', 'sophie.martin@exemple.fr');
+$user2 = new User(1, 'Sofia', 'POliz', 'sofiapoliz@exemple.fr');
+
 
 $user->display();
 echo PHP_EOL;
@@ -18,21 +20,25 @@ echo PHP_EOL;
 $tickets = [
     new Ticket(1, 'Ordinateur ne démarre plus', 'Le PC reste sur un écran noir.', 'haute', 'ouvert', $user),
     new Ticket(2, 'Problème de connexion Wi-Fi', 'Le Wi-Fi se coupe toutes les 10 minutes.', 'normale', 'ouvert', $user),
-    new Ticket(3, 'Accès à la messagerie impossible', 'Message d\'erreur à la connexion.', 'critique', 'ouvert', $user),
-    new Ticket(4, 'Souris en panne', 'La souris ne répond plus.', 'basse', 'ouvert', $user),
+    new Ticket(3, 'Accès à la messagerie impossible', 'Message d\'erreur à la connexion.', 'critique', 'ouvert', $user2),
+    new Ticket(4, 'Souris en panne', 'La souris ne répond plus.', 'basse', 'ouvert', $user2),
 ];
 
 // Création des commentaires
 $comment1 = new Comment(1, "J'ai essayé de redémarrer le PC, sans succès.", $user);
 $comment2 = new Comment(2, "Le problème semble venir de l'alimentation.", $user);
-$comment3 = new Comment(3, "J'ai essayé de redémarrer le PC.", $user);
-$comment4 = new Comment(4, "J'ai essayé de redémarrer le PC, ça ne marche pas", $user);
+$comment3 = new Comment(3, "J'ai essayé de redémarrer le PC.", $user2);
+$comment4 = new Comment(4, "J'ai essayé de redémarrer le PC, ça ne marche pas", $user2);
+$comment5 = new Comment(5, "J'ai meme tenté de rebrancher le cable", $user2);
+
 
 // Ajout des commentaires au premier ticket
 $tickets[0]->addComment($comment1);
 $tickets[1]->addComment($comment2);
 $tickets[2]->addComment($comment3);
 $tickets[3]->addComment($comment4);
+$tickets[3]->addComment($comment5);
+
 
 // Affichage des commentaires
 foreach ($tickets[0]->getComments() as $comment) {
