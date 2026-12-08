@@ -1,4 +1,4 @@
-# Helpdesk PHP – Jour 1
+# Helpdesk PHP – Jour 2
 
 ## Présentation
 Application interne de gestion des tickets informatiques, développée en PHP
