@@ -1,8 +1,15 @@
 <?php
 
 require_once __DIR__ . '/src/Ticket.php';
+require_once __DIR__ . '/src/Utilisateur.php';
 
 echo "=== bienvenue dans le projet HelpDesk ===" . PHP_EOL . PHP_EOL;
+
+//crée utilisateur
+$user = new Utilisateur(1, 'Martin', 'Sophie', 'sophie.martin@exemple.fr');
+
+$user->display();
+echo PHP_EOL;
 
 // 1 Création des tickets
 $tickets = [
