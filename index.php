@@ -1,24 +1,39 @@
 <?php
 
-require_once __DIR__ . '/src/Ticket.php';
-require_once __DIR__ . '/src/Utilisateur.php';
+require_once __DIR__ . '/src/Entity/User.php';
+require_once __DIR__ . '/src/Entity/Ticket.php';
+require_once __DIR__ . '/src/Entity/Technician.php';
+require_once __DIR__ . '/src/Entity/Comment.php';
+
 
 echo "=== bienvenue dans le projet HelpDesk ===" . PHP_EOL . PHP_EOL;
 
 //crée utilisateur
-$user = new Utilisateur(1, 'Martin', 'Sophie', 'sophie.martin@exemple.fr');
+$user = new User(1, 'Martin', 'Sophie', 'sophie.martin@exemple.fr');
 
 $user->display();
 echo PHP_EOL;
 
 // 1 Création des tickets
 $tickets = [
-    new Ticket(1, 'Ordinateur ne démarre plus', 'Le PC reste sur un écran noir.', 'haute', 'ouvert'),
-    new Ticket(2, 'Problème de connexion Wi-Fi', 'Le Wi-Fi se coupe toutes les 10 minutes.', 'normale', 'ouvert'),
-    new Ticket(3, 'Accès à la messagerie impossible', 'Message d\'erreur à la connexion.', 'critique', 'ouvert'),
-    new Ticket(4, 'Souris en panne', 'La souris ne répond plus.', 'basse', 'ouvert'), 
-
+    new Ticket(1, 'Ordinateur ne démarre plus', 'Le PC reste sur un écran noir.', 'haute', 'ouvert', $user),
+    new Ticket(2, 'Problème de connexion Wi-Fi', 'Le Wi-Fi se coupe toutes les 10 minutes.', 'normale', 'ouvert', $user),
+    new Ticket(3, 'Accès à la messagerie impossible', 'Message d\'erreur à la connexion.', 'critique', 'ouvert', $user),
+    new Ticket(4, 'Souris en panne', 'La souris ne répond plus.', 'basse', 'ouvert', $user),
 ];
+
+// Création des commentaires
+$comment1 = new Comment(1, "J'ai essayé de redémarrer le PC, sans succès.", $user);
+$comment2 = new Comment(2, "Le problème semble venir de l'alimentation.", $user);
+
+// Ajout des commentaires au premier ticket
+$tickets[0]->addComment($comment1);
+$tickets[0]->addComment($comment2);
+
+// Affichage des commentaires
+foreach ($tickets[0]->getComments() as $comment) {
+    $comment->display();
+}
 
 // 2 Affichage initial
 echo "--- État initial ---" . PHP_EOL;
@@ -43,3 +58,23 @@ echo "--- État final ---" . PHP_EOL;
 foreach ($tickets as $ticket) {
     $ticket->display();
 }
+// Création d'un technicien
+$technician = new Technician(
+    2,
+    'Dupont',
+    'Thomas',
+    'thomas@gmail.com',
+    'Réseau'
+);
+
+// Affectation au ticket
+$tickets[0]->assignTo($technician);
+
+// Affichage du ticket
+$tickets[0]->display();
+
+// Retirer l'affectation
+$tickets[0]->unassign();
+
+// Affichage après désaffectation
+$tickets[0]->display();
