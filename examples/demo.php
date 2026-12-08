@@ -17,7 +17,7 @@ $user = new User(
     'sophie.martin@exemple.fr'
 );
 
-$user = new User(
+$user2 = new User(
    2,
    'Mat',
    'JSP',
@@ -26,7 +26,7 @@ $user = new User(
 
 // 2. Création d'un technicien
 $technician = new Technician(
-    2,
+    1,
     'matis',
     'test',
     'matis.jsp@test.fr',
@@ -36,12 +36,21 @@ $technician = new Technician(
 // 3. Création d'un ticket appartenant à l'utilisateur
 
 $ticket = new Ticket(
-    2,
+    1,
     'Problème de connexion Wi-Fi',
     'Le Wi-Fi se coupe toutes les 10 minutes.',
     'normale',
     'ouvert',
     $user
+);
+
+$ticket2 = new Ticket(
+    2,
+    'Accès à la messagerie impossible',
+    'Message d\'erreur à la connexion.',
+    'critique',
+    'ouvert',
+    $user2
 );
 
 // 4. Affectation du ticket au technicien
@@ -60,9 +69,25 @@ $comment2 = new Comment(
     $technician
 );
 
+$comment3 = new Comment(
+    3,
+    "Je n'arrive toujours pas à accéder à ma messagerie.",
+    $user2
+);
+
+$comment4 = new Comment(
+    4,
+    "Je vais vérifier le réseau de l'appareil",
+    $technician
+);
+
+
 // 6. Association des commentaires au ticket
 $ticket->addComment($comment1);
 $ticket->addComment($comment2);
+$ticket2->addComment($comment3);
+$ticket2->addComment($comment4);
 
 // 7. Affichage des informations du ticket
 $ticket->display();
+$ticket2->display();
