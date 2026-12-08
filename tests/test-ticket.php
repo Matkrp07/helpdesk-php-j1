@@ -32,4 +32,48 @@ $ticket1->changeTitle('Ordinateur en panne');
 check('Modifier le ticket 1 ne modifie pas le ticket 2', $ticket2->getTitle() === "Impossible d'accéder à la messagerie");
 check('Le ticket 1 a bien été modifié', $ticket1->getTitle() === 'Ordinateur en panne');
 
+// partie 3.3.3
+echo PHP_EOL . '--- Avant ---' . PHP_EOL;
+$ticket3 = new Ticket(3, 'Problème imprimante', 'L\'imprimante ne répond plus.', 'normale', 'ouvert');
+$ticket3->display();
+
+$ticket3->changeTitle('Imprimante hors service');
+$ticket3->changePriority('haute');
+$ticket3->close();
+
+echo '--- Après ---' . PHP_EOL;
+$ticket3->display();
+
+check('Le titre est modifié', $ticket3->getTitle() === 'Imprimante hors service');
+check('La priorité est modifiée', $ticket3->getPriority() === 'haute');
+check('Le ticket est fermé', $ticket3->getStatus() === 'ferme');
+
+// T06 - priorité inconnue
+try {
+    $ticket3->changePriority('urgente++');
+    check('T06 - priorité inconnue refusée', false);
+} catch (InvalidArgumentException $e) {
+    check('T06 - priorité inconnue refusée', $ticket3->getPriority() === 'haute');
+}
+
+// T07 - titre vide
+try {
+    $ticket3->changeTitle('   ');
+    check('T07 - titre vide refusé', false);
+} catch (InvalidArgumentException $e) {
+    check('T07 - titre vide refusé', $ticket3->getTitle() === 'Imprimante hors service');
+}
+
+// T09 - accès à une propriété privée
+try {
+    $ticket3->priority = 'basse';
+    check('T09 - accès direct refusé', false);
+} catch (Error $e) {
+    check('T09 - accès direct refusé', true);
+}
+
+// Priorité « critique » acceptée (demandé au 3.4.6)
+$ticket3->changePriority('critique');
+check('T05 - priorité critique acceptée', $ticket3->getPriority() === 'critique');
+
 summary();

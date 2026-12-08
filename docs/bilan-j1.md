@@ -1,5 +1,3 @@
-Voici une reformulation avec des mots plus simples et naturels, tout en gardant les mêmes idées techniques.
-
 # Bilan du Jour 1 – Questions de recul
 
 **1. Quelle est la différence entre une classe et un objet ?**

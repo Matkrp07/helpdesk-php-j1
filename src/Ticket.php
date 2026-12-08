@@ -21,7 +21,6 @@ class Ticket
         $this->id = $id;
         $this->description = $description;
 
-        // On réutilise les méthodes pour ne pas dupliquer la validation
         $this->changeTitle($title);
         $this->changePriority($priority);
         $this->changeStatus($status);
@@ -54,7 +53,6 @@ class Ticket
         return $this->status;
     }
 
-    // ----- Méthodes métier -----
 
     public function display(): void
     {
