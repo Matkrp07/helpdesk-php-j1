@@ -6,18 +6,19 @@ require_once __DIR__ . '/../src/Entity/User.php';
 require_once __DIR__ . '/../src/Entity/Technician.php';
 require_once __DIR__ . '/../src/Entity/Comment.php';
 require_once __DIR__ . '/../src/Entity/Ticket.php';
+require_once __DIR__ . '/../src/Entity/Client.php';
 
 echo "=== Démonstration des relations HelpDesk ===" . PHP_EOL . PHP_EOL;
 
 // 1. Création d'un utilisateur
-$user = new User(
+$client = new Client(
     1,
     'Martin',
     'Sophie',
     'sophie.martin@exemple.fr'
 );
 
-$user2 = new User(
+$client2 = new Client(
    2,
    'Mat',
    'JSP',
@@ -41,7 +42,7 @@ $ticket = new Ticket(
     'Le Wi-Fi se coupe toutes les 10 minutes.',
     'normale',
     'ouvert',
-    $user
+    $client
 );
 
 $ticket2 = new Ticket(
@@ -50,7 +51,7 @@ $ticket2 = new Ticket(
     'Message d\'erreur à la connexion.',
     'critique',
     'ouvert',
-    $user2
+    $client2
 );
 
 // 4. Affectation du ticket au technicien
@@ -60,7 +61,7 @@ $ticket->assignTo($technician);
 $comment1 = new Comment(
     1,
     "J'ai essayé de redémarrer le PC, sans succès.",
-    $user
+    $client
 );
 
 $comment2 = new Comment(
@@ -72,7 +73,7 @@ $comment2 = new Comment(
 $comment3 = new Comment(
     3,
     "Je n'arrive toujours pas à accéder à ma messagerie.",
-    $user2
+    $client2
 );
 
 $comment4 = new Comment(
