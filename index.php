@@ -104,3 +104,5 @@ echo "--- Après désaffectation ---" . PHP_EOL;
 foreach ($tickets as $ticket) {
     $ticket->display();
 }
+echo $Client->getRole() . PHP_EOL;
+echo $technician->getRole() . PHP_EOL;

@@ -24,4 +24,9 @@ class Technician extends User
     {
         return $this->speciality;
     }
+
+    public function getRole(): string
+    {
+        return 'Technicien';
+    }
 }
