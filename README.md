@@ -1,31 +1,44 @@
-# Helpdesk PHP – Jour 2
+# Helpdesk J2
 
-## Présentation
-Application interne de gestion des tickets informatiques, développée en PHP
-orienté objet. Le Jour 1 pose le socle métier : les classes `Ticket` et `Utilisateur`.
+## Description
+Projet de système Helpdesk permettant de gérer des tickets informatiques, des utilisateurs, des techniciens et des commentaires.
 
-## Prérequis
--PHP 8.4
--Git
-
-## Version de PHP
-PHP 8.4.28
+## Environnement
+- PHP 8.4
+- Programmation orientée objet (POO)
 
 ## Exécution
-    php index.php
+Depuis le terminal, dans le dossier du projet :
 
-Tests :
+```bash
+php index.php
+```
 
-    php tests/test-ticket.php
+## Fonctionnalités réalisées – Jour 2
+- Gestion des tickets et des commentaires.
+- Ajout et modification des informations des tickets.
+- Gestion des utilisateurs et des techniciens.
+- Attribution d'un technicien à un ticket.
+- Mise en place de l'interface `NotifiableInterface`.
+- Utilisation du polymorphisme pour afficher les notifications.
 
-## Fonctionnalités
--Création de tickets (propriétés typées et encapsulées)
--Affichage, modification du titre, de la priorité et de l'état
--Fermeture d'un ticket
--Validation des priorités (basse, normale, haute, critique) et des états
-  (ouvert, en_cours, ferme)
-- Refus des titres vides via `InvalidArgumentException`
--Classe `Utilisateur` avec validation de l'e-mail
+## Tests
+Les tests utilisent `assert()` pour vérifier :
+- L'implémentation de l'interface par `Ticket` et `Comment`.
+- Le retour des messages de notification.
+- Le fonctionnement de la fonction polymorphe.
+- Le parcours d'une collection d'objets notifiables.
+
+Exécution des tests :
+
+```bash
+php -d zend.assertions=1 index.php
+```
 
 ## Difficultés rencontrées
-- juste au niveau du code sinon niveau logique j'ai pas eu trop trop de mal.
+- Comprendre les interfaces et le polymorphisme.
+- Gérer les relations entre les objets.
+- Adapter les constructeurs lors de l'ajout de nouvelles propriétés.
+
+## Choix de conception
+Le projet utilise la programmation orientée objet. L'interface `NotifiableInterface` permet à plusieurs classes de partager une méthode commune de notification.

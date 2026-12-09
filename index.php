@@ -5,6 +5,12 @@ require_once __DIR__ . '/src/Entity/Ticket.php';
 require_once __DIR__ . '/src/Entity/Technician.php';
 require_once __DIR__ . '/src/Entity/Comment.php';
 require_once __DIR__ . '/src/Entity/Client.php';
+require_once __DIR__ . '/src/Contract/NotifiableInterface.php';
+
+function displayNotification(NotifiableInterface $item): void
+{
+    echo $item->getNotificationMessage() . PHP_EOL;
+}
 
 
 echo "=== bienvenue dans le projet HelpDesk ===" . PHP_EOL . PHP_EOL;
@@ -24,22 +30,23 @@ $tickets = [
     new Ticket(3, 'Accès à la messagerie impossible', 'Message d\'erreur à la connexion.', 'critique', 'ouvert', $Client2),
     new Ticket(4, 'Souris en panne', 'La souris ne répond plus.', 'basse', 'ouvert', $Client2),
 ];
+displayNotification($tickets[0]);
 
 // Création des commentaires
 $comment1 = new Comment(1, "J'ai essayé de redémarrer le PC, sans succès.", $Client, 1);
+displayNotification($comment1);
 $comment2 = new Comment(2, "Le problème semble venir de l'alimentation.", $Client, 1);
 $comment3 = new Comment(3, "J'ai essayé de redémarrer le PC.", $Client2, 1);
 $comment4 = new Comment(4, "J'ai essayé de redémarrer le PC, ça ne marche pas", $Client2, 1);
-$comment5 = new Comment(5, "J'ai meme tenté de rebrancher le cable", $Client2, 1);
-echo $comment1->getNotificationMessage() . PHP_EOL;
-
+$comment12 = new Comment(5, "J'ai meme tenté de rebrancher le cable", $Client2, 1);
+displayNotification($comment12);
 
 // Ajout des commentaires au premier ticket
 $tickets[0]->addComment($comment1);
 $tickets[1]->addComment($comment2);
 $tickets[2]->addComment($comment3);
 $tickets[3]->addComment($comment4);
-$tickets[3]->addComment($comment5);
+$tickets[3]->addComment($comment12);
 
 
 // Affichage des commentaires
