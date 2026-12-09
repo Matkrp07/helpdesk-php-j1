@@ -26,11 +26,12 @@ $tickets = [
 ];
 
 // Création des commentaires
-$comment1 = new Comment(1, "J'ai essayé de redémarrer le PC, sans succès.", $Client);
-$comment2 = new Comment(2, "Le problème semble venir de l'alimentation.", $Client);
-$comment3 = new Comment(3, "J'ai essayé de redémarrer le PC.", $Client2);
-$comment4 = new Comment(4, "J'ai essayé de redémarrer le PC, ça ne marche pas", $Client2);
-$comment5 = new Comment(5, "J'ai meme tenté de rebrancher le cable", $Client2);
+$comment1 = new Comment(1, "J'ai essayé de redémarrer le PC, sans succès.", $Client, 1);
+$comment2 = new Comment(2, "Le problème semble venir de l'alimentation.", $Client, 1);
+$comment3 = new Comment(3, "J'ai essayé de redémarrer le PC.", $Client2, 1);
+$comment4 = new Comment(4, "J'ai essayé de redémarrer le PC, ça ne marche pas", $Client2, 1);
+$comment5 = new Comment(5, "J'ai meme tenté de rebrancher le cable", $Client2, 1);
+echo $comment1->getNotificationMessage() . PHP_EOL;
 
 
 // Ajout des commentaires au premier ticket

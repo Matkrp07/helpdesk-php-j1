@@ -1,7 +1,8 @@
 
 <?php
+require_once __DIR__ . '/../Contract/NotifiableInterface.php';
 
-class Ticket
+class Ticket implements NotifiableInterface
 {
     private const PRIORITIES = ['basse', 'normale', 'haute', 'critique'];
     private const STATUSES = ['ouvert', 'en_cours', 'ferme'];
@@ -146,5 +147,12 @@ class Ticket
     public function unassign(): void
     {
         $this->assignedTechnician = null;
+    }
+    
+    public function getNotificationMessage(): string
+    {
+    return 'Le ticket #' . $this->id .
+        ' "' . $this->title .
+        '" est actuellement ' . $this->status . '.';
     }
 }

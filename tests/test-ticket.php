@@ -57,3 +57,6 @@ assert($comments[0] === $comment1);
 assert($comments[1] === $comment2);
 
 echo "Tous les tests ont été réussis !" . PHP_EOL;
+$ticket = new Ticket(12, "Connexion impossible", "Description du problème", "normale");
+
+echo $ticket->getNotificationMessage();

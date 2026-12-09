@@ -4,6 +4,8 @@
 require_once __DIR__ . '/../src/Entity/User.php';
 require_once __DIR__ . '/../src/Entity/Client.php';
 require_once __DIR__ . '/../src/Entity/Technician.php';
+require_once __DIR__ . '/../src/Entity/Ticket.php';
+
 
 function verifier(bool $condition, string $message): void
 {
@@ -63,4 +65,13 @@ function verifierUtilisateur(User $user): bool
 verifier(verifierUtilisateur($client), "Client est compatible avec User");
 verifier(verifierUtilisateur($technician), "Technician est compatible avec User");
 
-echo PHP_EOL . "Tous les tests ont été réussis !" . PHP_EOL;
+$ticket = new Ticket(
+    12,
+    "Connexion impossible",
+    "Description du problème",
+    "normale",
+    "ouvert",
+    $client
+);
+
+echo $ticket->getNotificationMessage();
